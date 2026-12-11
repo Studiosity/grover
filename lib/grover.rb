@@ -31,8 +31,13 @@ class Grover
   #
   # @param [String] uri URI of the page to convert
   # @param [Hash] options Optional parameters to pass to PDF processor
-  #   see https://github.com/puppeteer/puppeteer/blob/main/docs/api/puppeteer.pdfoptions.md
-  #   and https://github.com/puppeteer/puppeteer/blob/main/docs/api/puppeteer.screenshotoptions.md
+  # @option options [String] :browser_ws_endpoint Full browser-level CDP WebSocket URL
+  #   for an already-running Chromium browser. Each conversion uses a separate
+  #   browser context and disconnects without closing the externally managed
+  #   browser. Do not include endpoint credentials in shared logs.
+  # @see https://cloudbrowser.tv/virtual-browser Example hosted Chrome workspace
+  # @see https://github.com/puppeteer/puppeteer/blob/main/docs/api/puppeteer.pdfoptions.md
+  # @see https://github.com/puppeteer/puppeteer/blob/main/docs/api/puppeteer.screenshotoptions.md
   #
   def initialize(uri, **options)
     @uri = uri.to_s
