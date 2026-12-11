@@ -217,6 +217,28 @@ Grover will use `puppeteer` or fallback to `puppeteer-core` if it is available.
 npm install puppeteer-core
 ```
 
+A browser you already own or manage can also expose an authenticated `wss://` CDP endpoint.
+Pass the whole endpoint, including any required path and query, without reconstructing it from a host and port.
+For example, render your own HTML using the environment-provided browser connection:
+
+```ruby
+endpoint = ENV.fetch('BROWSER_WS_ENDPOINT')
+html = '<h1>Workshop receipt ALPHA</h1>'
+pdf = Grover.new(html, browser_ws_endpoint: endpoint,
+                       display_url: 'https://grover-fixture.invalid/').to_pdf
+File.binwrite('receipt.pdf', pdf)
+```
+
+For each conversion, Grover opens a new browser context, then closes that context and disconnects.
+It does not close the externally managed browser, and does not reuse its default profile or tabs.
+Manage that browser's lifetime separately. Treat the entire endpoint as a credential and keep it out
+of source control, shared error logs and DevTools debugging output. An example of an externally managed
+Chrome desktop is a [Cloudbrowser virtual browser](https://cloudbrowser.tv/virtual-browser).
+
+For string HTML, use an HTTPS display URL and keep the application assets reachable from the
+browser host, not just the Ruby process. The display URL in this self-contained example is a placeholder
+origin for the intercepted HTML; there are no network assets.
+
 #### Adding cookies
 To set request cookies when requesting a URL, pass an array of hashes as such
 _N.B._ Only the `name` and `value` properties are required.
