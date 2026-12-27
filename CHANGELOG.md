@@ -1,7 +1,8 @@
 # Changelog
 
 ## Unreleased
-- None
+### Added
+- Add support for Ruby 4.1
 
 ## [2.0.1](releases/tag/v2.0.1) - 2026-11-05
 ### Fixed

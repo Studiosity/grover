@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby-version: ['4.0']
+        ruby-version: ['4.1']
         node-version: ['20']
         puppeteer-version: [
           '23.11.1',
@@ -37,9 +37,12 @@ jobs:
             node-version: '20'
             puppeteer-version: '24.35.0'
           - ruby-version: '4.0'
+            node-version: '20'
+            puppeteer-version: '24.35.0'
+          - ruby-version: '4.1'
             node-version: '22'
             puppeteer-version: '24.35.0'
-          - ruby-version: '4.0'
+          - ruby-version: '4.1'
             node-version: '24'
             puppeteer-version: '24.35.0'
 
