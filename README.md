@@ -162,7 +162,7 @@ The `raise_on_request_failure` option, when enabled, will raise a `Grover::JavaS
 if the initial content request or any subsequent asset request returns a bad response or times out.
 
 The `raise_on_js_error` option, when enabled, will raise a `Grover::JavaScript::PageRenderError` if any uncaught
-Javascript errors occur when trying to render the page.
+JavaScript errors occur when trying to render the page.
 
 The `javascript_enabled` option can be used to disable JavaScript. See https://github.com/puppeteer/puppeteer/blob/main/docs/api/puppeteer.page.setjavascriptenabled.md
 
@@ -760,8 +760,8 @@ Thanks are given to the great work done in the [PDFKit project](https://github.c
 The middleware and HTML preprocessing components were used heavily in the implementation of Grover.
 
 Thanks are also given to the excellent [Schmooze project](https://github.com/Shopify/schmooze).
-The Ruby to NodeJS interface in Grover is heavily based off that work. Grover previously used that gem,
-however migrated away due to differing requirements over persistence/cleanup of the NodeJS worker process.
+The Ruby to Node.js interface in Grover is heavily based off that work. Grover previously used that gem,
+however migrated away due to differing requirements over persistence/cleanup of the Node.js worker process.
 
 ## License
 
